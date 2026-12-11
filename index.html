@@ -210,6 +210,17 @@ nav .btn{padding:9px 18px;font-size:.9rem}
 .skills{margin-bottom:16px}
 .hero-in .row .btn{padding:11px 20px;font-size:.92rem}
 }
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.av.sm{width:38px;height:38px;border-width:2px;box-shadow:none}
+.av.sm b{font-size:.85rem}
+.bn{font-weight:700;font-size:.8rem;line-height:1.15;max-width:150px}
+.hero-photo{display:none}
+.hero-grid{z-index:2}
+@media(min-width:900px){
+.bn{font-size:1rem;max-width:none}
+.av.sm{width:44px;height:44px}
+.hero-photo{display:block;position:absolute;z-index:1;right:4%;bottom:0;height:96%;width:auto;max-width:55%;object-fit:contain;object-position:bottom right;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to top,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to top,transparent 0,#000 12%);mask-composite:intersect;opacity:.95}
+}
 /* CTA */
 .cta{padding:120px 0 90px;text-align:center}
 .cta h2{font-size:clamp(2.4rem,10vw,5.5rem);margin-bottom:28px}
@@ -241,15 +252,15 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:26px}
 <body>
 <div id="bar"></div>
 <div class="glow" id="glow"></div>
-<nav id="nav"><b class="mono">&lt;Somto<span class="g">/</span>&gt;</b><a class="btn" href="#contact">Hire me</a></nav>
+<nav id="nav"><a class="brand" href="#"><span class="av sm"><img src="https://i.postimg.cc/52FtTmsf/file-00000000c29881f4b2382fdfca7f9124.png" alt="Alexanderbede Somto Ugwu" onerror="this.remove()"><b>AS</b></span><span class="bn">Alexanderbede Somto Ugwu</span></a><a class="btn" href="#contact">Hire me</a></nav>
 
 <!-- HERO -->
 <div class="hero-wrap" id="heroWrap">
   <header class="hero">
     <div class="grid-bg" id="gridBg"></div>
+    <img class="hero-photo" src="https://i.postimg.cc/52FtTmsf/file-00000000c29881f4b2382fdfca7f9124.png" alt="" onerror="this.remove()">
     <div class="wrap hero-grid">
       <div class="hero-in" id="heroIn">
-        <div class="me"><span class="av"><img src="https://i.postimg.cc/52FtTmsf/file-00000000c29881f4b2382fdfca7f9124.png" alt="Alexanderbede Somto Ugwu" onerror="this.remove()"><b>AS</b></span><div><strong>Alexanderbede Somto Ugwu</strong><span class="mono">Full-stack developer · Lagos</span></div></div>
         <div class="pill mono"><i></i>Open for projects</div>
         <h1><span style="--i:0">Full-stack</span><br><span class="g" style="--i:1">developer.</span></h1>
         <div class="skills"><div class="sk"><em class="mono">Frontend</em><div><span class="mono" style="color:#f78c6c">HTML</span><span class="mono" style="color:#82aaff">CSS</span><span class="mono" style="color:#ffcb6b">JavaScript</span><span class="mono" style="color:#89ddff">React.js</span><span class="mono" style="color:#c3e88d">Three.js</span></div></div><div class="sk"><em class="mono">Backend</em><div><span class="mono" style="color:#c792ea">Python</span><span class="mono" style="color:#4ade80">Supabase</span></div></div><div class="sk"><em class="mono">Launch</em><div><span class="mono" style="color:#89ddff">Paystack</span><span class="mono" style="color:#e6edf3">Vercel</span></div></div></div>
@@ -400,6 +411,8 @@ function update(){
   const hp=prog(heroWrap);
   heroIn.style.transform='translateY('+(-hp*70)+'px) scale('+(1+hp*.3)+')';
   heroIn.style.opacity=1-hp*1.7;
+  const hp0=document.querySelector('.hero-photo');
+  if(hp0){hp0.style.opacity=Math.max(0,1-hp*1.7)*.95;hp0.style.transform='translateY('+(hp*60)+'px)'}
   gridBg.style.transform='translateY('+(hp*140)+'px)';
   hint.style.opacity=1-hp*5;
 
